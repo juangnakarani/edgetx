@@ -18,3 +18,10 @@ compile_commands.json
 /.vs
 CMakeUserPresets.json
 .DS_Store
+CMakeCache.txt
+CMakeFiles/
+Makefile
+arm-none-eabi-prefix/
+arm-none-eabi/
+cmake_install.cmake
+native-prefix/

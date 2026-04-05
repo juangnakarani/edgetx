@@ -714,10 +714,10 @@
   #define SWITCHES_GPIO_REG_B_H         GPIOE
   #define SWITCHES_GPIO_PIN_B_H         LL_GPIO_PIN_4  // PE.04
 #elif defined(RADIO_TLITE) || defined(RADIO_TPRO) || defined(RADIO_TPROV2)
-  #define SWITCHES_GPIO_REG_B_L         GPIOE
-  #define SWITCHES_GPIO_PIN_B_L         LL_GPIO_PIN_1  // PE.01
-  #define SWITCHES_GPIO_REG_B_H         GPIOE
-  #define SWITCHES_GPIO_PIN_B_H         LL_GPIO_PIN_2  // PE.02
+  // #define SWITCHES_GPIO_REG_B_L         GPIOE
+  // #define SWITCHES_GPIO_PIN_B_L         LL_GPIO_PIN_1  // PE.01
+  // #define SWITCHES_GPIO_REG_B_H         GPIOE
+  // #define SWITCHES_GPIO_PIN_B_H         LL_GPIO_PIN_2  // PE.02
 #elif defined(RADIO_TPROS)
   #define SWITCHES_GPIO_REG_B_L         GPIOA
   #define SWITCHES_GPIO_PIN_B_L         LL_GPIO_PIN_5  // PA.05
@@ -1553,6 +1553,7 @@
   #define STICK_PWM_CHANNEL_RV          2
   #define STICK_PWM_CHANNEL_RH          3
 #elif defined(RADIO_TLITE) || defined(RADIO_LR3PRO)
+  #define HARDWARE_POT1
   #define ADC_GPIO_PIN_STICK_RV         LL_GPIO_PIN_0  // PA.00
   #define ADC_GPIO_PIN_STICK_RH         LL_GPIO_PIN_1  // PA.01
   #define ADC_GPIO_PIN_STICK_LV         LL_GPIO_PIN_2  // PA.02
@@ -1561,10 +1562,12 @@
   #define ADC_CHANNEL_STICK_RH          LL_ADC_CHANNEL_1  // ADC1_IN1
   #define ADC_CHANNEL_STICK_LV          LL_ADC_CHANNEL_2  // ADC1_IN2
   #define ADC_CHANNEL_STICK_LH          LL_ADC_CHANNEL_3  // ADC1_IN3
+  #define ADC_GPIO_PIN_POT1             LL_GPIO_PIN_1  // PB.01
   #define ADC_GPIO_PIN_BATT             LL_GPIO_PIN_0  // PC.00
   #define ADC_GPIOA_PINS                (ADC_GPIO_PIN_STICK_RV | ADC_GPIO_PIN_STICK_RH | ADC_GPIO_PIN_STICK_LH | ADC_GPIO_PIN_STICK_LV)
-  #define ADC_GPIOB_PINS                0
+  #define ADC_GPIOB_PINS                ADC_GPIO_PIN_POT1
   #define ADC_GPIOC_PINS                ADC_GPIO_PIN_BATT
+  #define ADC_CHANNEL_POT1              LL_ADC_CHANNEL_9  // ADC1_IN8
   #define ADC_CHANNEL_BATT              LL_ADC_CHANNEL_10
   #define ADC_VREF_PREC2                330
 #elif defined(RADIO_T14)
@@ -1994,12 +1997,12 @@
   #define LED_BLUE_GPIO                 GPIO_PIN(GPIOE, 13)  // PE.13
   #define LED_GREEN_GPIO                GPIO_PIN(GPIOA, 7)  // PA.07
 #elif defined(RADIO_TLITE) || defined(RADIO_TPRO) || defined(RADIO_TPROV2) || defined(RADIO_TX12)
-  #define STATUS_LEDS
-  #define GPIO_LED_GPIO_ON              gpio_set
-  #define GPIO_LED_GPIO_OFF             gpio_clear
-  #define LED_GREEN_GPIO                GPIO_PIN(GPIOB, 1)  // PB.01
-  #define LED_RED_GPIO                  GPIO_PIN(GPIOC, 5)  // PC.05
-  #define LED_BLUE_GPIO                 GPIO_PIN(GPIOC, 4)  // PC.04
+  // #define STATUS_LEDS
+  // #define GPIO_LED_GPIO_ON              gpio_set
+  // #define GPIO_LED_GPIO_OFF             gpio_clear
+  // #define LED_GREEN_GPIO                GPIO_PIN(GPIOB, 1)  // PB.01
+  // #define LED_RED_GPIO                  GPIO_PIN(GPIOC, 5)  // PC.05
+  // #define LED_BLUE_GPIO                 GPIO_PIN(GPIOC, 4)  // PC.04
 #elif defined(RADIO_FAMILY_T20) || defined(RADIO_BUMBLEBEE)
   #define STATUS_LEDS
   #define GPIO_LED_GPIO_ON              gpio_set
